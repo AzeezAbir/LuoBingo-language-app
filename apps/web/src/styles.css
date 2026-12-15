@@ -16,7 +16,6 @@
 @import "@fontsource-variable/nunito";
 
 @custom-variant dark (&:is(.dark *));
-@plugin "@tailwindcss/typography";
 
 @theme {
   --font-sans:
