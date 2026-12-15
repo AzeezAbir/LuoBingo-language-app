@@ -61,7 +61,7 @@ export default function ExerciseLayout({
       </div>
 
       {/* Action Check/Continue Footer Controls */}
-      <div className="w-full max-w-md mx-auto pb-2 flex-shrink-0">
+      <div className="w-full pb-2 flex-shrink-0">
         <Button
           variant={buttonVariant}
           disabled={(checkDisabled || isValidating) && isCorrect !== false}

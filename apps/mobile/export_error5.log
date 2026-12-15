@@ -1,0 +1,30 @@
+env: load .env.local .env
+env: export CLERK_SECRET_KEY EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY MONGODB_URI VITE_CLERK_PUBLISHABLE_KEY VERCEL_OIDC_TOKEN
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+Android Bundling failed 14967ms node_modules/expo-router/entry.js (3591 modules)
+
+Error: Unable to resolve module ../../store/demoStore from /mnt/40BC1CBCBC1CAE82/VSC/LuoBingo/apps/mobile/components/translate/TranslateBoard.tsx: 
+
+None of these files exist:
+  * store/demoStore(.android.ts|.native.ts|.ts|.android.tsx|.native.tsx|.tsx|.android.mjs|.native.mjs|.mjs|.android.js|.native.js|.js|.android.jsx|.native.jsx|.jsx|.android.json|.native.json|.json|.android.cjs|.native.cjs|.cjs|.android.scss|.native.scss|.scss|.android.sass|.native.sass|.sass|.android.css|.native.css|.css|.android.css|.native.css|.css)
+  * store/demoStore
+[0m [90m 1 |[39m [36mimport[39m { useEffect[33m,[39m useState } [36mfrom[39m [32m"react"[39m[33m;[39m
+ [90m 2 |[39m [36mimport[39m { [33mView[39m[33m,[39m [33mText[39m } [36mfrom[39m [32m"react-native"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 3 |[39m [36mimport[39m { useDemoStore } [36mfrom[39m [32m"../../store/demoStore"[39m[33m;[39m
+ [90m   |[39m                               [31m[1m^[22m[39m
+ [90m 4 |[39m [36mimport[39m [33mBubble[39m [36mfrom[39m [32m"./bubble"[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m [33mChips[39m [36mfrom[39m [32m"./chips"[39m[33m;[39m
+ [90m 6 |[39m[0m
+
+Import stack:
+
+ apps/mobile/components/translate/TranslateBoard.tsx
+ | import "../../store/demoStore"
+
+ apps/mobile/app/Pages/(Demo)/Demo.tsx
+ | import "../../../components/translate/TranslateBoard"
+
+ apps/mobile/app (require.context)
+

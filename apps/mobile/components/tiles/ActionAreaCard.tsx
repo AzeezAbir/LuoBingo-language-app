@@ -1,5 +1,5 @@
 import { TouchableOpacity, Image } from "react-native";
-import { cn } from "@/lib/utils";
+import { cn } from "@luobingo/shared";
 
 interface ActionAreaCardProps {
   fast?: string;
@@ -34,13 +34,13 @@ export default function ActionAreaCard({
             ? "border-[#58CC02] bg-[#58CC02]/15"
             : isCorrect === false
               ? "border-[#ea2b2b] bg-[#ea2b2b]/15"
-              : "border-[#1CB0F6] bg-white dark:bg-[#1CB0F6]/5"
+              : "border-[#1CB0F6] bg-white dark:bg-[#1CB0F6]/5",
       )}
     >
       <Image
         source={{ uri: imageSrc }}
-        className="w-full aspect-square"
-        resizeMode="contain"
+        className="w-full aspect-[4/5] rounded-xl"
+        resizeMode="cover"
       />
     </TouchableOpacity>
   );

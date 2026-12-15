@@ -7,7 +7,7 @@ import ExerciseLayout from "../../components/layout";
 import McqBoard from "../../components/mcq/McqBoard";
 
 export const Route = createFileRoute("/(etype)/mcq")({
-  component: mcq,
+  component: Mcq,
 });
 
 interface Question {
@@ -18,7 +18,7 @@ interface Question {
   [key: string]: any;
 }
 
-function mcq() {
+function Mcq() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [selectedCard, setSelectedCard] = useState<string | null>(null);

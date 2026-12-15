@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
     import { View, Text, Pressable } from 'react-native';
     import { useLocalSearchParams } from 'expo-router';
-    import { useMatchBoard, type Word } from '@luobingo/shared';
+    import { useMatchStore, type Word } from '@luobingo/shared';
     
     // Fetch/mock words
     const mockWords: Word[] = [
@@ -12,17 +12,17 @@ import React from 'react';
     export default function MatchScreen() {
       const { id } = useLocalSearchParams();
     
-      const {
-        columns,
-        selection,
-        matched,
-        wrongPair,
-        successPair,
-        handleSelect,
-      } = useMatchBoard({
-        words: mockWords,
-        onCorrect: () => alert("Correct Match!"),
-      });
+      const columns = useMatchStore((state) => state.columns);
+      const selection = useMatchStore((state) => state.selection);
+      const matched = useMatchStore((state) => state.matched);
+      const wrongPair = useMatchStore((state) => state.wrongPair);
+      const successPair = useMatchStore((state) => state.successPair);
+      const handleSelect = useMatchStore((state) => state.handleSelect);
+      const init = useMatchStore((state) => state.init);
+
+      useEffect(() => {
+        init(mockWords);
+      }, []);
 
       return (
         <View className="flex-1 bg-[#131f24] p-4 justify-center">

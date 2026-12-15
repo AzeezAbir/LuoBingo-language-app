@@ -1,0 +1,76 @@
+db.test.aggregate([
+  {
+    $project: {
+      result: {
+        $let: {
+          vars: {
+            // 1. Split string by spaces into an array of words
+            words: { $split: ["$text", " "] },
+          },
+          in: {
+            $reduce: {
+              // 2. Slice starting from index 2 (skips first 2 words: "The", "quick")
+              //    For 3 words, change 2 to 3
+              input: {
+                $slice: [
+                  "$$words",
+                  2,
+                  { $subtract: [{ $size: "$$words" }, 2] },
+                ],
+              },
+              initialValue: "",
+              in: {
+                $cond: [
+                  { $eq: ["$$value", ""] },
+                  "$$this",
+                  { $concat: ["$$value", " ", "$$this"] },
+                ],
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+]);
+db.test.updateOne(
+  // 1. Filter constraint by ObjectId
+  { _id: ObjectId("654a1b2c3d4e5f6a7b8c9d0e") },
+
+  // 2. Aggregation update pipeline
+  [
+    {
+      $set: {
+        question: {
+          $let: {
+            vars: {
+              // Split the string into an array of words
+              words: { $split: ["$text", " "] },
+            },
+            in: {
+              // Join the sliced array back into a string
+              $reduce: {
+                // Slice from index 2 to drop first 2 words (use 3 for three words)
+                input: {
+                  $slice: [
+                    "$$words",
+                    2,
+                    { $subtract: [{ $size: "$$words" }, 2] },
+                  ],
+                },
+                initialValue: "",
+                in: {
+                  $cond: [
+                    { $eq: ["$$value", ""] },
+                    "$$this",
+                    { $concat: ["$$value", " ", "$$this"] },
+                  ],
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  ],
+);

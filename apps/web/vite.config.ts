@@ -14,6 +14,11 @@ const config = defineConfig({
     },
   },
   plugins: [devtools(), tailwindcss(), tanstackStart(), viteReact()],
+  ssr: {
+    optimizeDeps: {
+      include: ['react-native-web', 'inline-style-prefixer'],
+    },
+  },
 })
 
 export default config

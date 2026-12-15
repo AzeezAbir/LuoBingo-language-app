@@ -7,7 +7,7 @@ import ProgBar from "@/components/ProgBar";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import Loading from "../../../components/Loading";
-import { useDemoStore } from "../../../store/demoStore";
+import { useDemoStore } from "@luobingo/shared/store/demoStore";
 
 export default function DemoLayout() {
   const currentStep = useDemoStore((state) => state.currentStep);

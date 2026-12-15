@@ -10,28 +10,26 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as ButtonsRouteImport } from './routes/buttons'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as LearnRouteImport } from './routes/learn'
+import { Route as TestRouteImport } from './routes/test'
 import { Route as etypeMatchRouteImport } from './routes/(etype)/match'
 import { Route as etypeMcqRouteImport } from './routes/(etype)/mcq'
 import { Route as etypeTilesRouteImport } from './routes/(etype)/tiles'
 import { Route as etypeTranslateRouteImport } from './routes/(etype)/translate'
 import { Route as ApiMatch1RouteImport } from './routes/api/match1'
 import { Route as ApiPick1RouteImport } from './routes/api/pick1'
+import { Route as ApiTestRouteImport } from './routes/api/test'
 import { Route as ApiTiles1RouteImport } from './routes/api/tiles1'
 import { Route as ApiTranslate1RouteImport } from './routes/api/translate1'
 import { Route as LessonsLessonIdRouteImport } from './routes/lessons/$lessonId'
+import { Route as SignInSplatRouteImport } from './routes/sign-in/$'
+import { Route as SignUpSplatRouteImport } from './routes/sign-up/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ButtonsRoute = ButtonsRouteImport.update({
@@ -47,6 +45,11 @@ const DemoRoute = DemoRouteImport.update({
 const LearnRoute = LearnRouteImport.update({
   id: '/learn',
   path: '/learn',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestRoute = TestRouteImport.update({
+  id: '/test',
+  path: '/test',
   getParentRoute: () => rootRouteImport,
 } as any)
 const etypeMatchRoute = etypeMatchRouteImport.update({
@@ -79,6 +82,11 @@ const ApiPick1Route = ApiPick1RouteImport.update({
   path: '/api/pick1',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiTestRoute = ApiTestRouteImport.update({
+  id: '/api/test',
+  path: '/api/test',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiTiles1Route = ApiTiles1RouteImport.update({
   id: '/api/tiles1',
   path: '/api/tiles1',
@@ -94,122 +102,153 @@ const LessonsLessonIdRoute = LessonsLessonIdRouteImport.update({
   path: '/lessons/$lessonId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SignInSplatRoute = SignInSplatRouteImport.update({
+  id: '/sign-in/$',
+  path: '/sign-in/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignUpSplatRoute = SignUpSplatRouteImport.update({
+  id: '/sign-up/$',
+  path: '/sign-up/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/buttons': typeof ButtonsRoute
   '/demo': typeof DemoRoute
   '/learn': typeof LearnRoute
+  '/test': typeof TestRoute
   '/match': typeof etypeMatchRoute
   '/mcq': typeof etypeMcqRoute
   '/tiles': typeof etypeTilesRoute
   '/translate': typeof etypeTranslateRoute
   '/api/match1': typeof ApiMatch1Route
   '/api/pick1': typeof ApiPick1Route
+  '/api/test': typeof ApiTestRoute
   '/api/tiles1': typeof ApiTiles1Route
   '/api/translate1': typeof ApiTranslate1Route
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
+  '/sign-in/$': typeof SignInSplatRoute
+  '/sign-up/$': typeof SignUpSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/buttons': typeof ButtonsRoute
   '/demo': typeof DemoRoute
   '/learn': typeof LearnRoute
+  '/test': typeof TestRoute
   '/match': typeof etypeMatchRoute
   '/mcq': typeof etypeMcqRoute
   '/tiles': typeof etypeTilesRoute
   '/translate': typeof etypeTranslateRoute
   '/api/match1': typeof ApiMatch1Route
   '/api/pick1': typeof ApiPick1Route
+  '/api/test': typeof ApiTestRoute
   '/api/tiles1': typeof ApiTiles1Route
   '/api/translate1': typeof ApiTranslate1Route
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
+  '/sign-in/$': typeof SignInSplatRoute
+  '/sign-up/$': typeof SignUpSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/buttons': typeof ButtonsRoute
   '/demo': typeof DemoRoute
   '/learn': typeof LearnRoute
+  '/test': typeof TestRoute
   '/(etype)/match': typeof etypeMatchRoute
   '/(etype)/mcq': typeof etypeMcqRoute
   '/(etype)/tiles': typeof etypeTilesRoute
   '/(etype)/translate': typeof etypeTranslateRoute
   '/api/match1': typeof ApiMatch1Route
   '/api/pick1': typeof ApiPick1Route
+  '/api/test': typeof ApiTestRoute
   '/api/tiles1': typeof ApiTiles1Route
   '/api/translate1': typeof ApiTranslate1Route
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
+  '/sign-in/$': typeof SignInSplatRoute
+  '/sign-up/$': typeof SignUpSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/about'
     | '/buttons'
     | '/demo'
     | '/learn'
+    | '/test'
     | '/match'
     | '/mcq'
     | '/tiles'
     | '/translate'
     | '/api/match1'
     | '/api/pick1'
+    | '/api/test'
     | '/api/tiles1'
     | '/api/translate1'
     | '/lessons/$lessonId'
+    | '/sign-in/$'
+    | '/sign-up/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/about'
     | '/buttons'
     | '/demo'
     | '/learn'
+    | '/test'
     | '/match'
     | '/mcq'
     | '/tiles'
     | '/translate'
     | '/api/match1'
     | '/api/pick1'
+    | '/api/test'
     | '/api/tiles1'
     | '/api/translate1'
     | '/lessons/$lessonId'
+    | '/sign-in/$'
+    | '/sign-up/$'
   id:
     | '__root__'
     | '/'
-    | '/about'
     | '/buttons'
     | '/demo'
     | '/learn'
+    | '/test'
     | '/(etype)/match'
     | '/(etype)/mcq'
     | '/(etype)/tiles'
     | '/(etype)/translate'
     | '/api/match1'
     | '/api/pick1'
+    | '/api/test'
     | '/api/tiles1'
     | '/api/translate1'
     | '/lessons/$lessonId'
+    | '/sign-in/$'
+    | '/sign-up/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
   ButtonsRoute: typeof ButtonsRoute
   DemoRoute: typeof DemoRoute
   LearnRoute: typeof LearnRoute
+  TestRoute: typeof TestRoute
   etypeMatchRoute: typeof etypeMatchRoute
   etypeMcqRoute: typeof etypeMcqRoute
   etypeTilesRoute: typeof etypeTilesRoute
   etypeTranslateRoute: typeof etypeTranslateRoute
   ApiMatch1Route: typeof ApiMatch1Route
   ApiPick1Route: typeof ApiPick1Route
+  ApiTestRoute: typeof ApiTestRoute
   ApiTiles1Route: typeof ApiTiles1Route
   ApiTranslate1Route: typeof ApiTranslate1Route
   LessonsLessonIdRoute: typeof LessonsLessonIdRoute
+  SignInSplatRoute: typeof SignInSplatRoute
+  SignUpSplatRoute: typeof SignUpSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -219,13 +258,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/buttons': {
@@ -247,6 +279,13 @@ declare module '@tanstack/react-router' {
       path: '/learn'
       fullPath: '/learn'
       preLoaderRoute: typeof LearnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/test': {
+      id: '/test'
+      path: '/test'
+      fullPath: '/test'
+      preLoaderRoute: typeof TestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(etype)/match': {
@@ -291,6 +330,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPick1RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/test': {
+      id: '/api/test'
+      path: '/api/test'
+      fullPath: '/api/test'
+      preLoaderRoute: typeof ApiTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/tiles1': {
       id: '/api/tiles1'
       path: '/api/tiles1'
@@ -312,34 +358,52 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LessonsLessonIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sign-in/$': {
+      id: '/sign-in/$'
+      path: '/sign-in/$'
+      fullPath: '/sign-in/$'
+      preLoaderRoute: typeof SignInSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-up/$': {
+      id: '/sign-up/$'
+      path: '/sign-up/$'
+      fullPath: '/sign-up/$'
+      preLoaderRoute: typeof SignUpSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
   ButtonsRoute: ButtonsRoute,
   DemoRoute: DemoRoute,
   LearnRoute: LearnRoute,
+  TestRoute: TestRoute,
   etypeMatchRoute: etypeMatchRoute,
   etypeMcqRoute: etypeMcqRoute,
   etypeTilesRoute: etypeTilesRoute,
   etypeTranslateRoute: etypeTranslateRoute,
   ApiMatch1Route: ApiMatch1Route,
   ApiPick1Route: ApiPick1Route,
+  ApiTestRoute: ApiTestRoute,
   ApiTiles1Route: ApiTiles1Route,
   ApiTranslate1Route: ApiTranslate1Route,
   LessonsLessonIdRoute: LessonsLessonIdRoute,
+  SignInSplatRoute: SignInSplatRoute,
+  SignUpSplatRoute: SignUpSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
+import type { startInstance } from './start.ts'
 declare module '@tanstack/react-start' {
   interface Register {
     ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }

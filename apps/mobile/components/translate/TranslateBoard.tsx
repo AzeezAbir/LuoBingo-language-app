@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { View, Text } from "react-native";
-import { useDemoStore } from "../../store/demoStore";
+import { useDemoStore } from "@luobingo/shared/store/demoStore";
 import Bubble from "./bubble";
 import Chips from "./chips";
 

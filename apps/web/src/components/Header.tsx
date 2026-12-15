@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import ThemeToggle from "./ThemeToggle";
-import logo from "../assets/logo/LuoBingo.svg";
+import logo from "../../../shared/assets/logo/LuoBingo.svg";
+import { UserButton, Show } from '@clerk/tanstack-react-start';
 
 export default function Header() {
   return (
@@ -13,6 +14,21 @@ export default function Header() {
         </h2>
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+          <Show when="signed-out">
+            <div className="flex items-center gap-2 mr-2">
+              <Link to="/sign-in/$" className="text-sm font-medium hover:underline">
+                Sign In
+              </Link>
+              <Link to="/sign-up/$" className="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+                Sign Up
+              </Link>
+            </div>
+          </Show>
+          <Show when="signed-in">
+            <div className="mr-2 flex items-center">
+              <UserButton />
+            </div>
+          </Show>
           <a
             href="https://github.com/AzeezAbir/LuoBingo-language-app"
             target="_blank"

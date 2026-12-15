@@ -1,0 +1,27 @@
+env: load .env.local .env
+env: export CLERK_SECRET_KEY EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY MONGODB_URI VITE_CLERK_PUBLISHABLE_KEY VERCEL_OIDC_TOKEN
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+Android Bundling failed 11225ms node_modules/expo-router/entry.js (1701 modules)
+
+Error: Unable to resolve module ../../../store/demoStore from /mnt/40BC1CBCBC1CAE82/VSC/LuoBingo/apps/mobile/app/Pages/(Demo)/Demo.tsx: 
+
+None of these files exist:
+  * store/demoStore(.android.ts|.native.ts|.ts|.android.tsx|.native.tsx|.tsx|.android.mjs|.native.mjs|.mjs|.android.js|.native.js|.js|.android.jsx|.native.jsx|.jsx|.android.json|.native.json|.json|.android.cjs|.native.cjs|.cjs|.android.scss|.native.scss|.scss|.android.sass|.native.sass|.sass|.android.css|.native.css|.css|.android.css|.native.css|.css)
+  * store/demoStore
+[0m [90m 3 |[39m [36mimport[39m { [33mLink[39m } [36mfrom[39m [32m"expo-router"[39m[33m;[39m
+ [90m 4 |[39m [36mimport[39m { [33mButton[39m } [36mfrom[39m [32m"@/components/ui/button"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 5 |[39m [36mimport[39m { useDemoStore } [36mfrom[39m [32m"../../../store/demoStore"[39m[33m;[39m
+ [90m   |[39m                               [31m[1m^[22m[39m
+ [90m 6 |[39m [36mimport[39m { useMcqStore } [36mfrom[39m [32m"../../../store/mcqStore"[39m[33m;[39m
+ [90m 7 |[39m [36mimport[39m { useTilesStore } [36mfrom[39m [32m"../../../store/tilesStore"[39m[33m;[39m
+ [90m 8 |[39m [36mimport[39m { useTranslateStore } [36mfrom[39m [32m"../../../store/translateStore"[39m[33m;[39m[0m
+
+Import stack:
+
+ apps/mobile/app/Pages/(Demo)/Demo.tsx
+ | import "../../../store/demoStore"
+
+ apps/mobile/app (require.context)
+

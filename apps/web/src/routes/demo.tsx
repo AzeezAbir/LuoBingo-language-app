@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Loading from "../components/Loading";
@@ -16,8 +16,6 @@ export const Route = createFileRoute("/demo")({
 });
 
 function UnifiedDemoRoute() {
-  const navigate = useNavigate();
-
   // Unified Lesson States
   const [currentStep, setCurrentStep] = useState<number>(0);
   const [isLoading, setIsLoading] = useState<boolean>(true);

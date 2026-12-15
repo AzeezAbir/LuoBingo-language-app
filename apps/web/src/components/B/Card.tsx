@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "@luobingo/shared";
 import { withRoman } from "@luobingo/kannada-romanizer";
 
 interface CardProps {

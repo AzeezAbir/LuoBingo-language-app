@@ -1,8 +1,12 @@
 import "normalize.css";
 import React, { useState } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { sharedQueryClient } from "@luobingo/shared";
 import { HeadContent, Scripts, createRootRoute, Outlet } from "@tanstack/react-router";
+import { ClerkProvider } from "@clerk/tanstack-react-start";
+import { shadcn } from '@clerk/ui/themes';
 
+import clerkCss from '@clerk/ui/themes/shadcn.css?url';
 import appCss from "../styles.css?url";
 
 const THEME_INIT_SCRIPT = `(function(){try{var stored=window.localStorage.getItem("theme");var mode=(stored==="light"||stored==="dark"||stored==="auto")?stored:"auto";var prefersDark=window.matchMedia("(prefers-color-scheme: dark)").matches;var resolved=mode==="auto"?(prefersDark?"dark":"light"):mode;var root=document.documentElement;root.classList.remove("light","dark");root.classList.add(resolved);if(mode==="auto"){root.removeAttribute("data-theme")}else{root.setAttribute("data-theme",mode)}root.style.colorScheme=resolved;}catch(e){}})();`;
@@ -35,13 +39,17 @@ export const Route = createRootRoute({
         rel: "stylesheet",
         href: appCss,
       },
+      {
+        rel: "stylesheet",
+        href: clerkCss,
+      },
     ],
   }),
   
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  const [queryClient] = useState(() => new QueryClient());
+  const [queryClient] = useState(() => sharedQueryClient);
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -50,10 +58,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <QueryClientProvider client={queryClient}>
-          {/* <Header /> */}
-          {children}
-        </QueryClientProvider>
+        <ClerkProvider appearance={{ theme: shadcn }} publishableKey={import.meta.env.VITE_CLERK_PUBLISHABLE_KEY}>
+          <QueryClientProvider client={queryClient}>
+            {/* <Header /> */}
+            {children}
+          </QueryClientProvider>
+        </ClerkProvider>
         <Scripts />
       </body>
     </html>

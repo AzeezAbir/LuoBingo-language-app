@@ -1,5 +1,5 @@
 import { TouchableOpacity, Text } from "react-native";
-import { cn } from "@/lib/utils";
+import { cn } from "@luobingo/shared";
 
 interface ChipWord {
   id?: string;
@@ -47,11 +47,12 @@ export default function Chips({
               ? "border-[#ea2b2b] bg-[#ea2b2b]/15 border-b-[4px]"
               : isActuallyDisabled
                 ? "bg-slate-100 dark:bg-[#131f24] border-slate-200 dark:border-[#28343B] border-b-2 opacity-50"
-                : "bg-white dark:bg-[#182226] border-slate-200 dark:border-[#37464F] border-b-[4px] active:border-b-2 active:translate-y-[2px]"
+                : "bg-white dark:bg-[#182226] border-slate-200 dark:border-[#37464F] border-b-[4px] active:border-b-2 active:translate-y-[2px]",
       )}
       style={style}
     >
       <Text
+        style={{ opacity: hidden ? 0 : 1 }}
         className={cn(
           "text-base font-semibold text-center",
           hidden
@@ -60,7 +61,7 @@ export default function Chips({
               ? "text-[#58CC02]"
               : isWrong
                 ? "text-[#ea2b2b]"
-                : "text-slate-800 dark:text-white"
+                : "text-slate-800 dark:text-white",
         )}
       >
         {displayText}

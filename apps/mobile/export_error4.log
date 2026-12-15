@@ -1,0 +1,27 @@
+env: load .env.local .env
+env: export CLERK_SECRET_KEY EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY MONGODB_URI VITE_CLERK_PUBLISHABLE_KEY VERCEL_OIDC_TOKEN
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+Android Bundling failed 37655ms node_modules/expo-router/entry.js (3565 modules)
+
+Error: Unable to resolve module ../assets/fonts/DIN Next Rounded LT W01 Regular.otf from /mnt/40BC1CBCBC1CAE82/VSC/LuoBingo/apps/mobile/app/_layout.tsx: 
+
+None of these files exist:
+  * DIN Next Rounded LT W01 Regular.otf
+  * assets/fonts/DIN Next Rounded LT W01 Regular.otf
+[0m [90m 40 |[39m     [33mNunito[39m[33m:[39m [33mNunito_400Regular[39m[33m,[39m
+ [90m 41 |[39m     [32m"Nunito-Bold"[39m[33m:[39m [33mNunito_700Bold[39m[33m,[39m
+[31m[1m>[22m[39m[90m 42 |[39m     [32m"DIN Next Rounded"[39m[33m:[39m require([32m"../assets/fonts/DIN Next Rounded LT W01 Regular.otf"[39m)[33m,[39m
+ [90m    |[39m                                  [31m[1m^[22m[39m
+ [90m 43 |[39m   })[33m;[39m
+ [90m 44 |[39m
+ [90m 45 |[39m   useEffect(() [33m=>[39m {[0m
+
+Import stack:
+
+ apps/mobile/app/_layout.tsx
+ | import "../assets/fonts/DIN Next Rounded LT W01 Regular.otf"
+
+ apps/mobile/app (require.context)
+

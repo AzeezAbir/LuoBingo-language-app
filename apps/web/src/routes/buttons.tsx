@@ -13,20 +13,20 @@ export const Route = createFileRoute("/buttons")({
 function RouteComponent() {
   return (
     <div className="flex flex-col items-center justify-center gap-4 p-4">
-      <h1>
+      <h1 className="flex items-center gap-2 text-xl font-bold">
         <Close />
         Buttons
       </h1>
-      <div className="p-4 space-y-4 flex flex-col max-w-[200px] gap-4 items-center justify-center">
-        <Button variant="default">Default</Button>
-        <Button variant="primary">Primary</Button>
-        <Button variant="secondary">Secondary</Button>
-        <Button variant="destructive">Destructive</Button>
-        <Button variant="outline">Primary Outline</Button>
-        <Button variant="disabled">disabled</Button>
-        <Button variant="link">Link</Button>
-        <Button variant="premium">Premium</Button>
-        <Button variant="card">Card</Button>
+      <div className="p-4 space-y-4 flex flex-col w-full max-w-[280px] gap-4 items-stretch justify-center">
+        <Button variant="default" className="w-full">Default</Button>
+        <Button variant="primary" className="w-full">Primary</Button>
+        <Button variant="secondary" className="w-full">Secondary</Button>
+        <Button variant="destructive" className="w-full">Destructive</Button>
+        <Button variant="outline" className="w-full">Primary Outline</Button>
+        <Button variant="disabled" disabled className="w-full">Disabled</Button>
+        <Button variant="link" className="w-full">Link</Button>
+        <Button variant="premium" className="w-full">Premium</Button>
+        <Button variant="card" className="w-full">Card</Button>
       </div>
     </div>
   );

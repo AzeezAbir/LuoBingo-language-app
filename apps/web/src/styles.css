@@ -2,8 +2,8 @@
 @import "normalize.css";
 @font-face {
   font-family: "DIN Next Rounded";
-  src: url("./assets/Font/DIN Next Rounded LT W01 Regular.woff2")
-    format("woff2");
+  src: url("../../shared/assets/fonts/DIN Next Rounded LT W01 Regular.otf") format("opentype"),
+       url("./assets/Font/DIN Next Rounded LT W01 Regular.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;

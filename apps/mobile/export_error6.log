@@ -1,0 +1,30 @@
+env: load .env.local .env
+env: export CLERK_SECRET_KEY EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY MONGODB_URI VITE_CLERK_PUBLISHABLE_KEY VERCEL_OIDC_TOKEN
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+Android Bundling failed 10596ms node_modules/expo-router/entry.js (3553 modules)
+
+Error: Unable to resolve module @/lib/utils from /mnt/40BC1CBCBC1CAE82/VSC/LuoBingo/apps/mobile/components/ui/button.tsx: @/lib/utils could not be found within the project or in these directories:
+  node_modules
+  ../../node_modules
+  ../../../node_modules
+  node_modules
+  ../../node_modules
+[0m [90m 1 |[39m [36mimport[39m { [33mTextClassContext[39m } [36mfrom[39m [32m"@/components/ui/text"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 2 |[39m [36mimport[39m { cn } [36mfrom[39m [32m"@/lib/utils"[39m[33m;[39m
+ [90m   |[39m                     [31m[1m^[22m[39m
+ [90m 3 |[39m [36mimport[39m { cva[33m,[39m type [33mVariantProps[39m } [36mfrom[39m [32m"class-variance-authority"[39m[33m;[39m
+ [90m 4 |[39m [36mimport[39m { [33mPlatform[39m[33m,[39m [33mPressable[39m } [36mfrom[39m [32m"react-native"[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m [33m*[39m [36mas[39m [33mReact[39m [36mfrom[39m [32m"react"[39m[33m;[39m[0m
+
+Import stack:
+
+ apps/mobile/components/ui/button.tsx
+ | import "@/lib/utils"
+
+ apps/mobile/app/Pages/(Demo)/_layout.tsx
+ | import "@/components/ui/button"
+
+ apps/mobile/app (require.context)
+

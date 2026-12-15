@@ -1,5 +1,5 @@
 import { TextClassContext } from "@/components/ui/text";
-import { cn } from "@/lib/utils";
+import { cn } from "@luobingo/shared";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Platform, Pressable } from "react-native";
 import * as React from "react";
@@ -31,11 +31,11 @@ const buttonVariants = cva(
         card: "bg-white dark:bg-background border-2 border-[#37464F] active:border-[#1CB0F6]",
       },
       size: {
-        default: "h-11 px-10 py-2",
+        default: "min-h-[48px] px-10 py-3",
         sm: "h-9 px-3",
         lg: "h-12 px-8",
         icon: "h-10 w-10",
-        rounded: "rounded-full h-11 px-10 py-2",
+        rounded: "rounded-full min-h-[48px] px-10 py-3",
       },
     },
     defaultVariants: {

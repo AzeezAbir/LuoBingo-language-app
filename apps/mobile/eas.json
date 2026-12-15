@@ -9,6 +9,7 @@
     },
     "preview": {
       "distribution": "internal",
+      "channel": "default",
       "env": {
         "EAS_BUILD_WORKSPACE_ROOT": "../..",
         "EXPO_NODE_OPTIONS": "--max-old-space-size=4096"
@@ -17,7 +18,11 @@
         "buildType": "apk"
       }
     },
-    "production": {}
+    "production": {
+      "android": {
+        "buildType": "apk"
+      }
+    }
   },
   "submit": {
     "production": {}

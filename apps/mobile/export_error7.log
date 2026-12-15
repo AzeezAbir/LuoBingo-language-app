@@ -1,0 +1,48 @@
+env: load .env.local .env
+env: export CLERK_SECRET_KEY EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY MONGODB_URI VITE_CLERK_PUBLISHABLE_KEY VERCEL_OIDC_TOKEN
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+Android Bundled 67982ms node_modules/expo-router/entry.js (3597 modules)
+
+› Assets (44):
+../../node_modules/@expo-google-fonts/material-symbols/400Regular/MaterialSymbols_400Regular.ttf (964KB)
+../../node_modules/@expo-google-fonts/nunito/200ExtraLight_Italic/Nunito_200ExtraLight_Italic.ttf (135KB)
+../../node_modules/@expo-google-fonts/nunito/200ExtraLight/Nunito_200ExtraLight.ttf (132KB)
+../../node_modules/@expo-google-fonts/nunito/300Light_Italic/Nunito_300Light_Italic.ttf (136KB)
+../../node_modules/@expo-google-fonts/nunito/300Light/Nunito_300Light.ttf (132KB)
+../../node_modules/@expo-google-fonts/nunito/400Regular_Italic/Nunito_400Regular_Italic.ttf (136KB)
+../../node_modules/@expo-google-fonts/nunito/400Regular/Nunito_400Regular.ttf (132KB)
+../../node_modules/@expo-google-fonts/nunito/500Medium_Italic/Nunito_500Medium_Italic.ttf (136KB)
+../../node_modules/@expo-google-fonts/nunito/500Medium/Nunito_500Medium.ttf (132KB)
+../../node_modules/@expo-google-fonts/nunito/600SemiBold_Italic/Nunito_600SemiBold_Italic.ttf (135KB)
+../../node_modules/@expo-google-fonts/nunito/600SemiBold/Nunito_600SemiBold.ttf (132KB)
+../../node_modules/@expo-google-fonts/nunito/700Bold_Italic/Nunito_700Bold_Italic.ttf (135KB)
+../../node_modules/@expo-google-fonts/nunito/700Bold/Nunito_700Bold.ttf (132KB)
+../../node_modules/@expo-google-fonts/nunito/800ExtraBold_Italic/Nunito_800ExtraBold_Italic.ttf (135KB)
+../../node_modules/@expo-google-fonts/nunito/800ExtraBold/Nunito_800ExtraBold.ttf (132KB)
+../../node_modules/@expo-google-fonts/nunito/900Black_Italic/Nunito_900Black_Italic.ttf (135KB)
+../../node_modules/@expo-google-fonts/nunito/900Black/Nunito_900Black.ttf (132KB)
+../../node_modules/expo-router/assets/arrow_down.png (9.5KB)
+../../node_modules/expo-router/assets/arrow_right.xml (307B)
+../../node_modules/expo-router/assets/checkmark.xml (312B)
+../../node_modules/expo-router/assets/error.png (469B)
+../../node_modules/expo-router/assets/file.png (138B)
+../../node_modules/expo-router/assets/forward.png (188B)
+../../node_modules/expo-router/assets/pkg.png (364B)
+../../node_modules/expo-router/assets/react-navigation/elements/back-icon-mask.png (653B)
+../../node_modules/expo-router/assets/react-navigation/elements/back-icon.png (4 variations | 152B)
+../../node_modules/expo-router/assets/react-navigation/elements/clear-icon.png (4 variations | 425B)
+../../node_modules/expo-router/assets/react-navigation/elements/close-icon.png (4 variations | 235B)
+../../node_modules/expo-router/assets/react-navigation/elements/search-icon.png (4 variations | 599B)
+../../node_modules/expo-router/assets/sitemap.png (465B)
+../../node_modules/expo-router/assets/unmatched.png (4.8KB)
+../shared/assets/fonts/DIN Next Rounded LT W01 Regular.otf (93KB)
+
+› android bundles (1):
+_expo/static/js/android/entry-377ccdee1d73fd0223a7b067d204f8c4.hbc (6.2MB)
+
+› Files (1):
+metadata.json (2.9KB)
+
+Exported: dist

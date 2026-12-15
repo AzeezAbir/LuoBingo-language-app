@@ -1,4 +1,5 @@
-import { useMatchBoard, type Word } from "@luobingo/shared";
+import { useMatchStore, type Word } from "@luobingo/shared";
+import { useEffect } from "react";
 import ContMatch from "./container";
 
 interface MatchBoardProps {
@@ -7,14 +8,25 @@ interface MatchBoardProps {
 }
 
 export default function MatchBoard({ words, onCorrect }: MatchBoardProps) {
-  const {
-    columns,
-    selection,
-    matched,
-    wrongPair,
-    successPair,
-    handleSelect,
-  } = useMatchBoard({ words, onCorrect });
+  const columns = useMatchStore((state) => state.columns);
+  const selection = useMatchStore((state) => state.selection);
+  const matched = useMatchStore((state) => state.matched);
+  const wrongPair = useMatchStore((state) => state.wrongPair);
+  const successPair = useMatchStore((state) => state.successPair);
+  const handleSelect = useMatchStore((state) => state.handleSelect);
+  const init = useMatchStore((state) => state.init);
+
+  // Initialize the store when words are passed in
+  useEffect(() => {
+    init(words);
+  }, [words]);
+
+  // Temporary bridge to connect global store success to local web state
+  useEffect(() => {
+    if (words.length > 0 && matched.length === words.length) {
+      onCorrect();
+    }
+  }, [matched.length, words.length, onCorrect]);
 
   return (
     <div className="w-full flex-1 flex flex-col">

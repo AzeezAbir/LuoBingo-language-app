@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "@luobingo/shared";
 
 interface ActionAreaCardProps {
   fast?: string;

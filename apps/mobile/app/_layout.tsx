@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { View, Appearance } from "react-native";
 import { Stack, usePathname } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { sharedQueryClient } from "@luobingo/shared";
 import { useColorScheme } from "nativewind";
 import {
   useFonts,
@@ -33,13 +34,13 @@ export default function RootLayout() {
   const hideNav = pathname.includes("/Pages/Demo") || pathname.includes("/Pages/Congrats");
 
   // 2. React Query client setup (Equivalent to line 44 in web's __root.tsx)
-  const [queryClient] = useState(() => new QueryClient());
+  const [queryClient] = useState(() => sharedQueryClient);
 
   // 3. Load Nunito manually (and other custom fonts if you have TTF files)
   const [fontsLoaded, fontError] = useFonts({
     Nunito: Nunito_400Regular,
     "Nunito-Bold": Nunito_700Bold,
-    "DIN Next Rounded": require("../assets/fonts/DIN Next Rounded LT W01 Regular.otf"),
+    "DIN Next Rounded": require("../../shared/assets/fonts/DIN Next Rounded LT W01 Regular.otf"),
   });
 
   useEffect(() => {

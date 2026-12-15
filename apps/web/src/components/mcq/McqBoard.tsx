@@ -27,7 +27,7 @@ export default function McqBoard({
           {question}
         </h3>
       </div>
-      <div className="w-full flex-1 flex flex-col justify-center gap-2 md:gap-4 my-auto">
+      <div className="w-full max-w-md mx-auto flex-1 flex flex-col justify-center gap-2 md:gap-4 my-auto">
         {options.map((opt: string) => {
           const isSelected = selectedCard === opt;
           const isSuccess = isSelected && isCorrect === true;

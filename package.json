@@ -8,14 +8,13 @@
   "scripts": {
     "web:dev": "npm run dev -w apps/web",
     "mobile:dev": "npm run start -w apps/mobile",
-    "shared:build": "npm run build -w packages/shared"
+    "shared:build": "npm run build -w apps/shared"
   },
   "devDependencies": {
     "prettier": "^3.9.6"
   },
   "version": "1.0.0",
   "dependencies": {
-    "expo": "~57.0.14",
     "react": "19.2.3",
     "react-native": "0.86.2",
     "react-native-worklets": "^0.10.4"

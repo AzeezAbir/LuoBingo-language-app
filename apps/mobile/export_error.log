@@ -1,0 +1,43 @@
+env: load .env.local .env
+env: export MONGODB_URI VERCEL_OIDC_TOKEN
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+Android Bundling failed 55366ms node_modules/expo-router/entry.js (3352 modules)
+
+Error: Unable to resolve module react-native-gesture-handler from /mnt/40BC1CBCBC1CAE82/VSC/LuoBingo/node_modules/@react-navigation/native/lib/module/Scrollables.js: react-native-gesture-handler could not be found within the project or in these directories:
+  ../../node_modules
+  ../../../node_modules
+  node_modules
+  ../../node_modules
+[0m [90m 3 |[39m [36mimport[39m [33m*[39m [36mas[39m [33mReact[39m [36mfrom[39m [32m'react'[39m[33m;[39m
+ [90m 4 |[39m [36mimport[39m { [33mScrollView[39m[33m,[39m [33mPlatform[39m[33m,[39m [33mFlatList[39m[33m,[39m [33mSectionList[39m[33m,[39m [33mRefreshControl[39m } [36mfrom[39m [32m'react-native'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 5 |[39m [36mimport[39m { [33mScrollView[39m [36mas[39m [33mGHScrollView[39m } [36mfrom[39m [32m'react-native-gesture-handler'[39m[33m;[39m
+ [90m   |[39m                                             [31m[1m^[22m[39m
+ [90m 6 |[39m [36mimport[39m createNavigationAwareScrollable [36mfrom[39m [32m'./createNavigationAwareScrollable'[39m[33m;[39m
+ [90m 7 |[39m [36mimport[39m invariant [36mfrom[39m [32m'./utils/invariant'[39m[33m;[39m
+ [90m 8 |[39m [36mlet[39m [33mWrappedScrollView[39m[33m;[39m[0m
+
+Import stack:
+
+ node_modules/@react-navigation/native/lib/module/Scrollables.js
+ | import "react-native-gesture-handler"
+
+ node_modules/@react-navigation/native/lib/module/index.js
+ | import "./Scrollables"
+
+ node_modules/expo-router/build/ExpoRoot.js
+ | import "@react-navigation/native"
+
+ node_modules/expo-router/build/qualified-entry.js
+ | import "./ExpoRoot"
+
+ node_modules/expo-router/entry-classic.js
+ | import "expo-router/build/qualified-entry"
+
+ node_modules/expo-router/entry.js
+ | import "expo-router/entry-classic"
+
+ 
+ | import "./node_modules/expo-router/entry"
+

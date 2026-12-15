@@ -1,0 +1,8 @@
+env: load .env.local .env
+env: export MONGODB_URI VERCEL_OIDC_TOKEN
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+Android Bundling failed 191631ms node_modules/expo-router/entry.js (3436 modules)
+
+Error: ENOENT: no such file or directory, scandir '/mnt/40BC1CBCBC1CAE82/VSC/LuoBingo/node_modules/@react-navigation/elements/lib/module/assets'

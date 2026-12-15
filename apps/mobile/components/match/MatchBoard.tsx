@@ -1,5 +1,6 @@
+import { useEffect } from "react";
 import { View, Text, TouchableOpacity } from "react-native";
-import { useMatchBoard, type Word } from "@luobingo/shared";
+import { useMatchStore, type Word } from "@luobingo/shared";
 import ContMatch from "./container";
 
 interface MatchBoardProps {
@@ -8,14 +9,17 @@ interface MatchBoardProps {
 }
 
 export default function MatchBoard({ words, onCorrect }: MatchBoardProps) {
-  const {
-    columns,
-    selection,
-    matched,
-    wrongPair,
-    successPair,
-    handleSelect,
-  } = useMatchBoard({ words, onCorrect });
+  const columns = useMatchStore((state) => state.columns);
+  const selection = useMatchStore((state) => state.selection);
+  const matched = useMatchStore((state) => state.matched);
+  const wrongPair = useMatchStore((state) => state.wrongPair);
+  const successPair = useMatchStore((state) => state.successPair);
+  const handleSelect = useMatchStore((state) => state.handleSelect);
+  const init = useMatchStore((state) => state.init);
+
+  useEffect(() => {
+    init(words);
+  }, [words]);
 
   return (
     <View className="w-full flex-1 flex-col">
