@@ -26,6 +26,5 @@
     "apps/mobile/**/*.ts",
     "apps/mobile/**/*.tsx",
     "nativewind-env.d.ts"
-  ],
-  "extends": "expo/tsconfig.base"
+  ]
 }
